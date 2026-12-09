@@ -45,3 +45,5 @@ yarn-error.*
 supabase/.temp/
 supabase/.branches/
 play-service-account.json
+# clave privada de Firebase (cuenta de servicio): nunca al repo
+*firebase-adminsdk*.json
