@@ -1,25 +1,65 @@
 {
   "expo": {
-    "name": "docta-date",
+    "name": "Docta Date",
     "slug": "docta-date",
-    "version": "1.0.0",
+    "scheme": "doctadate",
+    "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F4F8FC"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.doctadate.app"
     },
     "android": {
+      "package": "com.doctadate.app",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#C8102E",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA"
+      ],
+      "blockedPermissions": [
+        "ACCESS_BACKGROUND_LOCATION",
+        "READ_CONTACTS",
+        "RECORD_AUDIO"
+      ],
       "predictiveBackGestureEnabled": false
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Docta Date usa tu ubicación solo para confirmar que estás en la provincia de Córdoba. No guardamos tus coordenadas ni mostramos dónde vivís."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Para que subas las fotos de tu perfil.",
+          "cameraPermission": "Para la selfie de verificación y las fotos de tu perfil."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "eas": {
+        "projectId": ""
+      }
     }
   }
 }

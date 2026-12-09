@@ -39,3 +39,9 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# secrets
+.env
+supabase/.temp/
+supabase/.branches/
+play-service-account.json
