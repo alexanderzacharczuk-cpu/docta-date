@@ -51,3 +51,17 @@ reset role;
 insert into swipes values ('00000000-0000-0000-0000-00000000000c','00000000-0000-0000-0000-00000000000a','citas',true);
 set role authenticated;
 select 'discreta visible tras su like', array_agg(nombre) from descubrir('citas');
+-- Notificaciones: sin secretos en Vault no se llama a nada; con secretos, cada evento llama a "notificar"
+reset role;
+select 'avisos sin configurar', count(*) from net.llamadas;
+insert into vault.secretos values ('project_url', 'https://ejemplo.supabase.co'), ('notificar_secreto', 's3creto');
+set role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000000a',false);
+select registrar_dispositivo('ExponentPushToken[abc123]', 'android');
+do $$ begin perform registrar_dispositivo('cualquier-cosa', 'android'); raise notice 'FAIL'; exception when others then raise notice 'OK dispositivo invalido: %', sqlerrm; end $$;
+select 'like A->C (match)', swipear('00000000-0000-0000-0000-00000000000c','citas',true) is not null;
+insert into mensajes (match_id, autor, texto) select id, auth.uid(), 'Hola Cami' from matches where persona_b = '00000000-0000-0000-0000-00000000000c' or persona_a = '00000000-0000-0000-0000-00000000000c';
+select proponer_plan((select id from matches where '00000000-0000-0000-0000-00000000000c' in (persona_a, persona_b)), 'vidon', 'Jueves · 21:00');
+reset role;
+select 'aviso', body->>'evento' as evento, headers->>'x-notificar-secreto' as secreto, url from net.llamadas order by id;
+select 'dispositivos', count(*) from dispositivos;

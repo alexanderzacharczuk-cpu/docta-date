@@ -146,13 +146,6 @@ export const CUANDO_POR_CATEGORIA: Record<string, string[]> = {
   'Juegos de mesa': ['Viernes · 20:00, noche de juegos', 'Miércoles · 19:30', 'Sábado · 18:00'],
 };
 
-export const POSES_SELFIE = [
-  'Tocate la oreja izquierda con la mano derecha',
-  'Guiñá un ojo y sonreí',
-  'Mostrá tres dedos al lado de la cara',
-  'Mirá para arriba con la boca abierta',
-];
-
 export const MAX_LUGARES = 5;
 export const MIN_FOTOS = 2;
 export const MAX_FOTOS = 6;

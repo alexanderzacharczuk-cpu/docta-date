@@ -14,6 +14,7 @@
     "expo-image-picker": "~58.0.10",
     "expo-linking": "~58.0.17",
     "expo-location": "~58.0.24",
+    "expo-notifications": "~58.1.11",
     "expo-router": "~58.0.35",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
@@ -34,7 +35,9 @@
     "build:android:preview": "eas build -p android --profile preview",
     "build:android:production": "eas build -p android --profile production",
     "submit:android": "eas submit -p android --profile production",
-    "test:db": "bash supabase/tests/correr.sh"
+    "test:db": "bash supabase/tests/correr.sh",
+    "test:limite": "node --experimental-strip-types scripts/probar-limite.mts",
+    "limite:ign": "node scripts/actualizar-limite.mjs"
   },
   "private": true
 }

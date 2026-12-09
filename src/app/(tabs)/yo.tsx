@@ -5,6 +5,7 @@ import { Foto } from '../../components/Foto';
 import { Boton, Cargando, Interruptor, Pantalla, Sello, Tarjeta, Texto } from '../../components/ui';
 import { borrarCuenta, guardarPerfil, miPerfil } from '../../lib/api';
 import { edadDe } from '../../lib/datos';
+import { desactivarNotificaciones } from '../../lib/notificaciones';
 import { supabase } from '../../lib/supabase';
 import { colores, fuentes } from '../../lib/theme';
 import type { Perfil } from '../../lib/tipos';
@@ -73,7 +74,7 @@ export default function Yo() {
         />
       </Tarjeta>
 
-      <Boton secundario titulo="Cerrar sesión" onPress={() => supabase.auth.signOut()} />
+      <Boton secundario titulo="Cerrar sesión" onPress={async () => { await desactivarNotificaciones(); await supabase.auth.signOut(); }} />
       <Boton secundario titulo="Borrar mi cuenta" onPress={confirmarBorrado} />
     </Pantalla>
   );

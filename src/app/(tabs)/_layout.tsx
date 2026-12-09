@@ -1,5 +1,7 @@
 import { Tabs } from 'expo-router';
+import { useEffect } from 'react';
 import { Text } from 'react-native';
+import { activarNotificaciones } from '../../lib/notificaciones';
 import { colores, fuentes } from '../../lib/theme';
 
 function Icono({ simbolo, color }: { simbolo: string; color: import("react-native").ColorValue }) {
@@ -7,6 +9,9 @@ function Icono({ simbolo, color }: { simbolo: string; color: import("react-nativ
 }
 
 export default function LayoutTabs() {
+  // Pedimos el permiso de notificaciones recién cuando la persona ya está adentro
+  useEffect(() => { activarNotificaciones().catch(() => {}); }, []);
+
   return (
     <Tabs
       screenOptions={{

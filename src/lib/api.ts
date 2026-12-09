@@ -104,13 +104,21 @@ export async function urlFoto(ruta: string): Promise<string | null> {
   return data.signedUrl;
 }
 
-export async function verificarSelfie(uri: string): Promise<string> {
+export async function pedirGestoSelfie(): Promise<{ gesto: string; texto: string }> {
+  const { data, error } = await supabase.functions.invoke('verificar-selfie', { body: { accion: 'desafio' } });
+  if (error) throw new Error('No pudimos preparar la selfie. Probá de nuevo.');
+  return data as { gesto: string; texto: string };
+}
+
+export type ResultadoSelfie = { estado: 'verificada' | 'rechazada' | 'en_revision'; motivo: string | null };
+
+export async function verificarSelfie(uri: string): Promise<ResultadoSelfie> {
   const id = await miId();
   const ruta = `${id}/selfie-${Date.now()}.jpg`;
   await subir('selfies', ruta, uri);
-  const { data, error } = await supabase.functions.invoke('verificar-selfie', { body: { ruta } });
+  const { data, error } = await supabase.functions.invoke('verificar-selfie', { body: { accion: 'verificar', ruta } });
   if (error) throw new Error('No pudimos verificar la selfie. Probá de nuevo.');
-  return (data as { estado: string }).estado;
+  return data as ResultadoSelfie;
 }
 
 // ── Descubrir, likes y matches ────────────────────────────────

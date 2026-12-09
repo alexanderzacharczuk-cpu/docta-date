@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Cargando } from '../components/ui';
+import { escucharToques } from '../lib/notificaciones';
 import { supabase } from '../lib/supabase';
 
 export default function Layout() {
@@ -17,6 +18,9 @@ export default function Layout() {
     });
     return () => data.subscription.unsubscribe();
   }, []);
+
+  // Tocar una notificación abre el chat
+  useEffect(() => (listas ? escucharToques() : undefined), [listas]);
 
   if (!listas) return <Cargando />;
 

@@ -9,3 +9,12 @@ create table storage.objects (id uuid primary key default gen_random_uuid(), buc
 alter table storage.objects enable row level security;
 create or replace function storage.foldername(name text) returns text[] language sql as $$ select string_to_array(name,'/') $$;
 create publication supabase_realtime;
+-- Vault y pg_net de mentira: guardamos las llamadas para revisarlas en las pruebas
+create schema vault;
+create table vault.secretos (name text primary key, decrypted_secret text);
+create view vault.decrypted_secrets as select name, decrypted_secret from vault.secretos;
+create schema net;
+create table net.llamadas (id serial primary key, url text, headers jsonb, body jsonb);
+create or replace function net.http_post(url text, headers jsonb, body jsonb) returns bigint language sql as $$
+  insert into net.llamadas (url, headers, body) values (url, headers, body) returning id::bigint
+$$;
